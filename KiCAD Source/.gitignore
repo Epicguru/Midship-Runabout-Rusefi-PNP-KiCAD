@@ -19,3 +19,8 @@ __pycache__/
 jlcpcb/gerber/
 
 jlcpcb/production_files/
+
+# 3D exports (regenerate with kicad-cli pcb export step/glb)
+3d/
+
+Mesh.step

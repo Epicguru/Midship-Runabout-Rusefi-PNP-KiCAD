@@ -48,6 +48,7 @@
 			)
 		)
 	)
+	(attr through_hole exclude_from_pos_files exclude_from_bom)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -64.55 -9.229999)
@@ -212,8 +213,7 @@
 		(size 1.95 1.95)
 		(drill 1.3)
 		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers yes)
-		(keep_end_layers yes)
+		(remove_unused_layers no)
 		(uuid "fe3b80fd-1d8f-49e2-af72-c16dba20c53b")
 	)
 	(pad "8" thru_hole circle

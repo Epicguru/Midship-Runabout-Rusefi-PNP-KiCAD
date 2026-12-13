@@ -24,11 +24,12 @@
 (rule "JLC max drill"
 	(constraint hole_size (max 6.3mm)))
 
-# The uaEFI headers (H*) sit in U1's holes, under the module, so they always overlap its courtyard.
-# U1's courtyard still guards everything else from sitting under the uaEFI.
-(rule "uaEFI headers inside U1 courtyard"
+# U1 is the uaEFI module. It is mounted on the H* headers, above this board, so parts can go underneath
+# it. Its courtyard marks where the module is but does not take space on this board, so courtyard
+# overlaps with U1 are ignored.
+(rule "Parts under the uaEFI (U1)"
 	(constraint courtyard_clearance)
-	(condition "(A.Reference == 'U1' && B.Library_Link == 'MRR:PinHeader_*_uaEFI') || (B.Reference == 'U1' && A.Library_Link == 'MRR:PinHeader_*_uaEFI')")
+	(condition "A.Reference == 'U1' || B.Reference == 'U1'")
 	(severity ignore))
 
 # H17 pin 14 (ESP32 GND) sits between +3V3 and ESP_D15 with the +3V3 track beside it, so B.Cu only

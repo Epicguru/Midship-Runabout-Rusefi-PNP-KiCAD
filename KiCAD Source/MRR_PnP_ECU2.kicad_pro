@@ -39,9 +39,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 0.0,
-          "height": 1.8,
-          "width": 1.15
+          "drill": 1.0,
+          "height": 2.0,
+          "width": 2.0
         },
         "silk_line_width": 0.15,
         "silk_text_italic": false,
@@ -70,7 +70,16 @@
         }
       },
       "diff_pair_dimensions": [],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "silk_edge_clearance|250685500|112490000|98f2af6f-26b6-485b-a751-36dd73f1b44f|e5df82c5-09be-4f76-95fa-52ba997bdc17",
+          "Intentionally hanging off edge of board"
+        ],
+        [
+          "silk_edge_clearance|250685500|122310000|98f2af6f-26b6-485b-a751-36dd73f1b44f|ac9cd883-91ea-4827-aab9-93e34d9dfe68",
+          "Intentionally hanging off edge of board"
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -173,6 +182,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 1,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -184,6 +194,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 1,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -195,6 +206,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 1,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -212,7 +224,8 @@
         0.5,
         0.6,
         0.8,
-        1.0
+        1.0,
+        1.5
       ],
       "tuning_pattern_settings": {
         "diff_pair_defaults": {
@@ -252,6 +265,10 @@
         {
           "diameter": 0.8,
           "drill": 0.4
+        },
+        {
+          "diameter": 1.0,
+          "drill": 0.5
         }
       ],
       "zones_allow_external_fillets": false
@@ -263,7 +280,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "2.1-kicad"
+      "sch_revision": "B"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -492,6 +509,7 @@
       "pin_to_pin": "warning",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
@@ -576,6 +594,19 @@
         "via_drill": 0.4
       },
       {
+        "clearance": 0.3,
+        "diff_pair_gap": 0.3,
+        "diff_pair_width": 1.0,
+        "name": "Motor",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 7,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 1.0,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.5
+      },
+      {
         "name": "Power",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 4,
@@ -602,13 +633,25 @@
         "tuning_profile": "",
         "via_diameter": 0.8,
         "via_drill": 0.4
+      },
+      {
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.5,
+        "name": "WireOut",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 8,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4
       }
     ],
     "meta": {
       "version": 5
     },
-    "net_colors": null,
-    "netclass_assignments": null,
+    "net_colors": {},
+    "netclass_assignments": {},
     "netclass_patterns": [
       {
         "netclass": "HV_Load",
@@ -641,6 +684,18 @@
       {
         "netclass": "Supply12V",
         "pattern": "/VIN"
+      },
+      {
+        "netclass": "Motor",
+        "pattern": "/DC[12][+-]"
+      },
+      {
+        "netclass": "WireOut",
+        "pattern": "/(EGT[+-]|BTN3|DISCRETE[+-])"
+      },
+      {
+        "netclass": "HV_VR",
+        "pattern": "/DISCRETE[+-]"
       }
     ]
   },
@@ -774,7 +829,7 @@
         "uuid": "5fa00aca-6d45-518e-a570-83c8d0c81504"
       }
     ],
-    "used_designators": "",
+    "used_designators": "TP20-21",
     "variants": []
   },
   "sheets": [

@@ -1,0 +1,36 @@
+[package]
+edition      = "2024"
+name         = "adapter_esp32"
+rust-version = "1.95"
+version      = "0.1.0"
+
+[dependencies]
+esp-hal = { version = "~1.2.2", features = ["esp32", "unstable"] }
+
+esp-bootloader-esp-idf = { version = "0.6.0", features = ["esp32"] }
+
+critical-section = "1.2.0"
+# Only for capturing backtraces: the panic handler is ours (src/fault.rs), so it
+# can record the panic and reset instead of halting.
+esp-backtrace = { version = "0.20.0", default-features = false, features = ["esp32", "println"] }
+# No "critical-section" feature: it would block the BEAN interrupts while printing.
+esp-println = { version = "0.18.0", default-features = false, features = ["esp32", "uart"] }
+nb = "1.1"
+
+[features]
+# Bench test: the warning-lights byte ignores oil and battery and cycles through
+# all off, then each bit on its own, one step per second.
+light-test = []
+
+
+# For fine tuning these settings, please refer to https://doc.rust-lang.org/cargo/reference/profiles.html
+[profile.dev]
+# The default debug profile is too slow and too big for resource-constrained devices.
+# Always build with some optimizations enabled.
+opt-level = "s"
+
+[profile.release]
+codegen-units = 1     # LLVM can perform better optimizations using a single thread
+debug         = 2     # prefer slower builds but better debugging experience
+lto           = 'fat'
+opt-level     = 's'
