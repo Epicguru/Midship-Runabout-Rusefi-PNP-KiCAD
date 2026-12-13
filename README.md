@@ -66,7 +66,7 @@ My own tune is in [Tune](Tune/) as a TunerStudio project: open the folder in Tun
 | [A](Revisions/Rev-A.md) | October 2026 | First production order: the KiCAD rebuild of the original board, with [these changes](Revisions/Rev-A.md) compared to the original. |
 | [B](Revisions/Rev-B.md) | November 2026 | **Current.** New BEAN interface, output clamps, knock input resistor, crank VR passives for 9000 rpm, wire pads for the uaEFI's high-current pins and more. See [Rev B changes](Revisions/Rev-B.md). |
 
-Compared to the original, this has been done in [KiCAD 10](https://www.kicad.org/), which is free open source schematic and PCB design software. If you also use the [JLCPCB Tools plugin](https://github.com/bouni/kicad-jlcpcb-tools) then you will get all parts ready to send for manufacturing with JLCPCB in one click (though pay attention to the rotation of components! I have not yet done the rotation corrections in the project, so you will need to do it when you upload the production files!).  
+Compared to the original, this has been done in [KiCAD 10](https://www.kicad.org/), which is free open source schematic and PCB design software. If you also use the [JLCPCB Tools plugin](https://github.com/bouni/kicad-jlcpcb-tools) then you will get all parts ready to send for manufacturing with JLCPCB in one click. The rotation and position of every part is already corrected for JLC's placement, so the preview on JLC's order page should need no fixing.  
 
 <p align="center">
   <img src="Readme%20Images/image.png" alt="alt text" width="49%">

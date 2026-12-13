@@ -28,9 +28,11 @@ concurrency:
 
 env:
   BOARD: KiCAD Source/MRR_PnP_ECU2.kicad_pcb
-  # Bouni/kicad-jlcpcb-tools release 2025.09.02, pinned by commit
-  PLUGIN_VERSION: "2025.09.02"
-  PLUGIN_COMMIT: 5b8defaec9f13777b544fd2336cccee17a0da8f0
+  # Bouni/kicad-jlcpcb-tools release 2026.04.03, pinned by commit. 2026.x turns
+  # correction offsets with the footprint; the per-part rules in
+  # KiCAD Source/jlcpcb/project.db are written for that.
+  PLUGIN_VERSION: "2026.04.03"
+  PLUGIN_COMMIT: 0e6f8a84754b0902a12a44ff923e3c17de8179af
 
 jobs:
   export:
@@ -68,10 +70,6 @@ jobs:
         run: |
           set -euo pipefail
           plugin=/opt/jlcpcb-tools
-          # Local change in the maintainer's install: allow references up to 31
-          # characters (stock plugin drops footprints with references of 8+).
-          sed -i 's/len(fp.GetReference()) < 8:/len(fp.GetReference()) < 32:/' "$plugin/helpers.py"
-          grep -q 'len(fp.GetReference()) < 32:' "$plugin/helpers.py"
           cp CI/jlcpcb/settings.json "$plugin/settings.json"
           mkdir -p "$plugin/jlcpcb"
           cp CI/jlcpcb/corrections.db CI/jlcpcb/mappings.db "$plugin/jlcpcb/"
