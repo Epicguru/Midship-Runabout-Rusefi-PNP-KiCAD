@@ -58,7 +58,7 @@ The 3D printed case has the exact same dimensions and mounting points as the sto
 The ESP32 bridges the uaEFI to the car's instrument cluster and A/C over Toyota's BEAN bus. The compiled firmware, the source code and short flashing instructions are in [Firmware](Firmware/README.md).
 
 ## Tune
-My own tune is in [Tune](Tune/) as a TunerStudio project: open the folder in TunerStudio as an existing project. It was made for my car (turbocharged 1ZZ, 550cc injectors, Garrett GTX2860-style turbo, air-to-water intercooler), so use it as a starting point only: it is not a base map for a different setup. It also contains the Lua script that passes the A/C request from the ESP32 to rusEFI.
+My own tune is in [Tune](Tune/) as a TunerStudio project: open the folder in TunerStudio as an existing project. It was made for my car (turbocharged 1ZZ, 550cc injectors, Garrett GTX2860-style turbo, air-to-water intercooler), so it will very likely not run an engine that isn't set up exactly the same: use it as a reference only, not as a base map. It also contains the Lua script that passes the A/C request from the ESP32 to rusEFI.
 
 ## Revisions
 | Rev | Date | What |

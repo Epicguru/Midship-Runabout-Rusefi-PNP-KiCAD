@@ -6,8 +6,7 @@ How to fit and set up the assembled plug-and-play kit in a manual MR2 Spyder (ZZ
 
 You will need:
 - A wideband lambda sensor fitted in the exhaust, and a way to read it (see [Wideband](#wideband)).
-- A MAP sensor and an intake air temperature (IAT) sensor, if you are adding them (see [Middle connector](#middle-connector)).
-- A mating plug and terminals for the middle connector, if you are wiring extra sensors to it.
+- Optional, but recommended: a MAP sensor and an intake air temperature (IAT) sensor, to run speed density (see [Air metering](#air-metering)).
 - A laptop with [TunerStudio](https://www.tunerstudio.com/) and a USB cable for the uaEFI.
 - A multimeter.
 
@@ -23,6 +22,10 @@ Check these before fitting the ECU. Each one is a 2.54 mm header with a removabl
 | JP3 | 120 Ω CAN termination | Fit it if the ECU is at one end of the CAN bus. Remove it if your dash or logger already terminates that end. |
 | JP4 | CAN transceiver speed | Fitted (high-speed CAN). Leave it fitted unless you know you need slope control. |
 | JP1 | BEAN bus terminator | Open (not fitted). Only fit it if the BEAN bus has problems such as slow or missed messages. |
+
+## Air metering
+
+The kit is designed to run off the stock MAF sensor, so a MAP and IAT sensor aren't strictly needed. I haven't tested running on the MAF myself, though: my car runs speed density, on a MAP sensor (C11) and an IAT sensor (C10) wired to the middle connector. Speed density is still the recommended setup.
 
 ## Middle connector
 
@@ -77,9 +80,9 @@ Keep the stock ECU, so you can swap back if you need to move the car.
 ## First power-up
 
 1. Turn the key to ON (don't start the engine). The main relay should click and the fuel pump should prime for a moment.
-2. Connect the uaEFI to the laptop over USB and open TunerStudio. Use the [included tune](Tune/) as a starting point, or start your own project. If TunerStudio says the project and ECU tunes differ, choose the one you want to keep, then burn it.
+2. Connect the uaEFI to the laptop over USB and open TunerStudio. Load a tune suited to your engine (see [The included tune](#the-included-tune)). If TunerStudio says the project and ECU tunes differ, choose the one you want to keep, then burn it.
 3. Check the sensors against what you expect, with the engine cold:
-   - MAP reads the same as baro, about 95–103 kPa.
+   - If you have a MAP sensor, it reads the same as baro, about 95–103 kPa.
    - Coolant and intake air temperatures read about ambient.
    - TPS reads 0 % closed and 100 % wide open, smoothly in between. If not, run TunerStudio's TPS calibration.
    - Battery voltage matches a multimeter at the battery, within about 0.2 V.
@@ -95,4 +98,4 @@ It needs rusEFI's CAN broadcast turned on, and for A/C, the Lua script that is i
 
 ## The included tune
 
-The [included tune](Tune/) was made for my own turbocharged car and its sensors, so treat it as a starting point and check every setting against your own engine, injectors and sensors before starting the engine. It was made with rusEFI firmware `master.2026.10.21.uaefi.866378657` (the [2026-10-21 nightly](https://github.com/rusefi/rusefi/releases/tag/2026-10-21)); older firmware has known problems with the on-board baro sensor and the Lua script.
+**The [included tune](Tune/) will very likely not run your engine unless your car is set up exactly like mine.** It was made for my turbocharged 1ZZ, with 550cc injectors, a MAP sensor (speed density, not the stock MAF), an external wideband controller, an electronic wastegate and my own sensor wiring. On any other setup, the fuelling, ignition, sensor and output settings will be wrong. Use it only as a reference for settings, such as the trigger, pin assignments, CAN broadcast and the Lua script, and build your own tune or start from a base map for your engine. It was made with rusEFI firmware `master.2026.10.21.uaefi.866378657` (the [2026-10-21 nightly](https://github.com/rusefi/rusefi/releases/tag/2026-10-21)); older firmware has known problems with the on-board baro sensor and the Lua script.
