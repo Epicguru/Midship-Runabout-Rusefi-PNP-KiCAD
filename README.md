@@ -6,6 +6,8 @@ This is a fork of [@threepotMR2](https://www.youtube.com/@threepotMR2)'s Midship
 **This repo currently holds Revision B of the board (November 2026).**  
 **[Download the latest production files here (Gerbers, BOM, CPL)](https://github.com/Epicguru/Midship-Runabout-Rusefi-PNP-KiCAD/releases/latest)**  
 
+<img src="Readme%20Images/rev-b-assembled.png" alt="Assembled Rev B board in its 3D printed case" width="60%">
+
 ## Who is it for?
 If you have a **manual transmission** MR2 Spyder (ZZW30) with a 1ZZ or 2ZZ engine, this might be for you.  
 It is intended for people who want to do forced induction (Turbo or Supercharger) but it can also run a naturally aspirated engine.  
